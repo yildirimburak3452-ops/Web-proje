@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Football Arena</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-950 text-white">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-black/40 backdrop-blur-md border-b border-white/10">
+
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+
+      <h1 class="text-3xl font-black bg-gradient-to-r from-green-400 to-yellow-400 bg-clip-text text-transparent">
+        Football Arena
+      </h1>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex gap-8 text-lg">
+        <li><a href="#home" class="hover:text-green-400 duration-300">Ana Sayfa</a></li>
+        <li><a href="#matches" class="hover:text-green-400 duration-300">Maçlar</a></li>
+        <li><a href="#vip" class="hover:text-green-400 duration-300">VIP</a></li>
+        <li><a href="#players" class="hover:text-green-400 duration-300">Oyuncular</a></li>
+        <li><a href="#contact" class="hover:text-green-400 duration-300">İletişim</a></li>
+      </ul>
+
+      <!-- Right Buttons -->
+      <div class="flex items-center gap-4">
+
+        <!-- Dark Mode -->
+        <button id="themeBtn"
+        class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 duration-300">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Mobile -->
+        <button id="menuBtn"
+        class="md:hidden text-2xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+    class="hidden md:hidden bg-black/90 px-6 py-6">
+
+      <ul class="flex flex-col gap-5 text-lg">
+        <li><a href="#home">Ana Sayfa</a></li>
+        <li><a href="#matches">Maçlar</a></li>
+        <li><a href="#vip">VIP</a></li>
+        <li><a href="#players">Oyuncular</a></li>
+        <li><a href="#contact">İletişim</a></li>
+      </ul>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+  <section id="home"
+  class="relative h-screen flex items-center justify-center overflow-hidden">
+
+    <!-- VIDEO -->
+    <video autoplay muted loop
+    class="absolute w-full h-full object-cover">
+
+      <source src="https://cdn.coverr.co/videos/coverr-football-player-training-1568976516164?download=1080p"
+      type="video/mp4">
+
+    </video>
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-6">
+
+      <div class="glass p-10 rounded-3xl max-w-4xl">
+
+        <h2 class="text-5xl md:text-7xl font-black leading-tight mb-8 animate-pulse">
+
+          FUTBOLUN
+          <span class="bg-gradient-to-r from-green-400 to-yellow-400 bg-clip-text text-transparent">
+            KALBİ
+          </span>
+          BURADA
+
+        </h2>
+
+        <p class="text-xl md:text-2xl text-gray-300 mb-10">
+          Büyük maçlar, VIP localar, taraftar atmosferi ve unutulmaz deneyimler.
+        </p>
+
+        <!-- Countdown -->
+        <div class="mb-10">
+
+          <h3 class="text-2xl mb-5 font-bold text-green-400">
+            Derbiye Kalan Süre
+          </h3>
+
+          <div id="countdown"
+          class="flex justify-center gap-6 text-3xl md:text-5xl font-black">
+
+            <div>
+              <span id="days">00</span>
+              <p class="text-sm text-gray-400 mt-2">Gün</p>
+            </div>
+
+            <div>
+              <span id="hours">00</span>
+              <p class="text-sm text-gray-400 mt-2">Saat</p>
+            </div>
+
+            <div>
+              <span id="minutes">00</span>
+              <p class="text-sm text-gray-400 mt-2">Dakika</p>
+            </div>
+
+            <div>
+              <span id="seconds">00</span>
+              <p class="text-sm text-gray-400 mt-2">Saniye</p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <button class="bg-gradient-to-r from-green-400 to-yellow-400
+        text-black px-10 py-5 rounded-2xl text-xl font-bold
+        hover:scale-105 duration-300 shadow-2xl">
+
+          Bilet Satın Al
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MATCHES -->
+  <section id="matches" class="py-24 px-6">
+
+    <h2 class="section-title">
+      Yaklaşan Maçlar
+    </h2>
+
+    <div class="grid lg:grid-cols-3 gap-10">
+
+      <!-- Card -->
+      <div class="match-card">
+
+        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200&auto=format&fit=crop"
+        class="h-64 w-full object-cover">
+
+        <div class="p-6">
+
+          <h3 class="text-3xl font-bold mb-4">
+            Galatasaray vs Fenerbahçe
+          </h3>
+
+          <p class="text-gray-300 mb-6">
+            Dev derbi atmosferi seni bekliyor.
+          </p>
+
+          <button class="main-btn">
+            Biletler
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Card -->
+      <div class="match-card">
+
+        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1200&auto=format&fit=crop"
+        class="h-64 w-full object-cover">
+
+        <div class="p-6">
+
+          <h3 class="text-3xl font-bold mb-4">
+            Beşiktaş vs Trabzonspor
+          </h3>
+
+          <p class="text-gray-300 mb-6">
+            Tribünde yerini al.
+          </p>
+
+          <button class="main-btn">
+            Satın Al
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Card -->
+      <div class="match-card">
+
+        <img src="https://images.unsplash.com/photo-1556056504-5c7696c4c28d?q=80&w=1200&auto=format&fit=crop"
+        class="h-64 w-full object-cover">
+
+        <div class="p-6">
+
+          <h3 class="text-3xl font-bold mb-4">
+            Şampiyonlar Ligi Finali
+          </h3>
+
+          <p class="text-gray-300 mb-6">
+            Avrupa'nın en büyük futbol gecesi.
+          </p>
+
+          <button class="main-btn">
+            VIP Bilet
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VIP -->
+  <section id="vip"
+  class="py-24 bg-gradient-to-b from-black to-gray-900 px-6">
+
+    <h2 class="section-title">
+      VIP Tribün Paketleri
+    </h2>
+
+    <div class="grid lg:grid-cols-3 gap-10">
+
+      <!-- Package -->
+      <div class="vip-card border-yellow-400">
+
+        <h3 class="text-4xl font-black mb-6">
+          Silver
+        </h3>
+
+        <p class="text-6xl font-black mb-8">
+          ₺1500
+        </p>
+
+        <div class="space-y-4 text-lg mb-10">
+          <p>Premium Koltuk</p>
+          <p>Ücretsiz İçecek</p>
+          <p>Maç Önü Etkinlik</p>
+        </div>
+
+        <button class="vip-btn-yellow">
+          Satın Al
+        </button>
+
+      </div>
+
+      <!-- Package -->
+      <div class="vip-card border-green-400 scale-105">
+
+        <h3 class="text-4xl font-black mb-6">
+          Gold
+        </h3>
+
+        <p class="text-6xl font-black mb-8">
+          ₺3500
+        </p>
+
+        <div class="space-y-4 text-lg mb-10">
+          <p>VIP Tribün</p>
+          <p>Özel Yemek</p>
+          <p>Oyuncu Tüneli</p>
+        </div>
+
+        <button class="vip-btn-green">
+          Satın Al
+        </button>
+
+      </div>
+
+      <!-- Package -->
+      <div class="vip-card border-red-400">
+
+        <h3 class="text-4xl font-black mb-6">
+          Platinum
+        </h3>
+
+        <p class="text-6xl font-black mb-8">
+          ₺7500
+        </p>
+
+        <div class="space-y-4 text-lg mb-10">
+          <p>Özel Loca</p>
+          <p>Sınırsız İkram</p>
+          <p>Takımla Fotoğraf</p>
+        </div>
+
+        <button class="vip-btn-red">
+          Satın Al
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SEAT -->
+  <section class="py-24 px-6">
+
+    <h2 class="section-title">
+      Koltuk Seçimi
+    </h2>
+
+    <div class="max-w-5xl mx-auto">
+
+      <div class="screen mb-16">
+        SAHA
+      </div>
+
+      <div class="grid grid-cols-10 gap-4 justify-items-center">
+
+        <!-- Seats -->
+        <div class="seat available"></div>
+        <div class="seat available"></div>
+        <div class="seat vip"></div>
+        <div class="seat taken"></div>
+        <div class="seat available"></div>
+
+        <div class="seat vip"></div>
+        <div class="seat available"></div>
+        <div class="seat taken"></div>
+        <div class="seat available"></div>
+        <div class="seat available"></div>
+
+        <div class="seat available"></div>
+        <div class="seat available"></div>
+        <div class="seat vip"></div>
+        <div class="seat taken"></div>
+        <div class="seat available"></div>
+
+        <div class="seat vip"></div>
+        <div class="seat available"></div>
+        <div class="seat taken"></div>
+        <div class="seat available"></div>
+        <div class="seat available"></div>
+
+      </div>
+
+      <!-- Legend -->
+      <div class="flex justify-center gap-10 mt-12 flex-wrap">
+
+        <div class="flex items-center gap-3">
+          <div class="seat available"></div>
+          <span>Boş</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="seat taken"></div>
+          <span>Dolu</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="seat vip"></div>
+          <span>VIP</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PLAYERS -->
+  <section id="players"
+  class="py-24 bg-gray-900 px-6">
+
+    <h2 class="section-title">
+      Yıldız Oyuncular
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-10">
+
+      <!-- Player -->
+      <div class="player-card">
+
+        <img src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?q=80&w=1200&auto=format&fit=crop"
+        class="player-img">
+
+        <div class="p-6 text-center">
+
+          <h3 class="text-3xl font-bold">
+            Cristiano Ronaldo
+          </h3>
+
+          <p class="text-green-400 mt-3">
+            Forvet
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- Player -->
+      <div class="player-card">
+
+        <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=1200&auto=format&fit=crop"
+        class="player-img">
+
+        <div class="p-6 text-center">
+
+          <h3 class="text-3xl font-bold">
+            Lionel Messi
+          </h3>
+
+          <p class="text-green-400 mt-3">
+            Oyun Kurucu
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- Player -->
+      <div class="player-card">
+
+        <img src="https://images.unsplash.com/photo-1570498839593-e565b39455fc?q=80&w=1200&auto=format&fit=crop"
+        class="player-img">
+
+        <div class="p-6 text-center">
+
+          <h3 class="text-3xl font-bold">
+            Arda Güler
+          </h3>
+
+          <p class="text-green-400 mt-3">
+            Orta Saha
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TABLE -->
+  <section class="py-24 px-6">
+
+    <h2 class="section-title">
+      Süper Lig Puan Durumu
+    </h2>
+
+    <div class="overflow-x-auto">
+
+      <table class="w-full text-center overflow-hidden rounded-3xl">
+
+        <thead class="bg-green-500 text-black">
+
+          <tr>
+            <th class="py-5">Takım</th>
+            <th>O</th>
+            <th>G</th>
+            <th>B</th>
+            <th>M</th>
+            <th>P</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr class="table-row">
+            <td>Galatasaray</td>
+            <td>34</td>
+            <td>28</td>
+            <td>4</td>
+            <td>2</td>
+            <td>88</td>
+          </tr>
+
+          <tr class="table-row">
+            <td>Fenerbahçe</td>
+            <td>34</td>
+            <td>27</td>
+            <td>5</td>
+            <td>2</td>
+            <td>86</td>
+          </tr>
+
+          <tr class="table-row">
+            <td>Beşiktaş</td>
+            <td>34</td>
+            <td>22</td>
+            <td>7</td>
+            <td>5</td>
+            <td>73</td>
+          </tr>
+
+          <tr class="table-row">
+            <td>Trabzonspor</td>
+            <td>34</td>
+            <td>20</td>
+            <td>8</td>
+            <td>6</td>
+            <td>68</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+  <section class="py-24 bg-black">
+
+    <h2 class="section-title">
+      İstatistikler
+    </h2>
+
+    <div class="grid md:grid-cols-4 gap-10 text-center px-6">
+
+      <div>
+        <h3 class="counter text-6xl font-black text-green-400"
+        data-target="250">
+          0
+        </h3>
+
+        <p class="mt-4 text-xl">
+          Satılan Bilet
+        </p>
+      </div>
+
+      <div>
+        <h3 class="counter text-6xl font-black text-green-400"
+        data-target="120">
+          0
+        </h3>
+
+        <p class="mt-4 text-xl">
+          Organizasyon
+        </p>
+      </div>
+
+      <div>
+        <h3 class="counter text-6xl font-black text-green-400"
+        data-target="35">
+          0
+        </h3>
+
+        <p class="mt-4 text-xl">
+          VIP Loca
+        </p>
+      </div>
+
+      <div>
+        <h3 class="counter text-6xl font-black text-green-400"
+        data-target="98">
+          0
+        </h3>
+
+        <p class="mt-4 text-xl">
+          Memnuniyet
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact"
+  class="bg-gray-950 border-t border-white/10 py-12">
+
+    <div class="container mx-auto px-6">
+
+      <div class="grid md:grid-cols-3 gap-10">
+
+        <div>
+          <h3 class="text-3xl font-black mb-5 text-green-400">
+            Football Arena
+          </h3>
+
+          <p class="text-gray-400">
+            Modern futbol deneyimi ve premium maç atmosferi.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-bold mb-5">
+            İletişim
+          </h3>
+
+          <p class="mb-3">info@footballarena.com</p>
+          <p>+90 555 555 55 55</p>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-bold mb-5">
+            Sosyal Medya
+          </h3>
+
+          <div class="flex gap-5 text-3xl">
+
+            <i class="fa-brands fa-instagram social"></i>
+            <i class="fa-brands fa-x-twitter social"></i>
+            <i class="fa-brands fa-youtube social"></i>
+            <i class="fa-brands fa-facebook social"></i>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 mt-10 pt-8 text-center text-gray-500">
+        © 2026 Football Arena | Tüm Hakları Saklıdır
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JS -->
+  <script>
+
+    // MOBILE MENU
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    // DARK MODE
+
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+    });
+
+    // COUNTDOWN
+
+    const targetDate = new Date("2026-12-31T00:00:00").getTime();
+
+    setInterval(() => {
+
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+      const hours = Math.floor((distance %
+      (1000 * 60 * 60 * 24)) /
+      (1000 * 60 * 60));
+
+      const minutes = Math.floor((distance %
+      (1000 * 60 * 60)) /
+      (1000 * 60));
+
+      const seconds = Math.floor((distance %
+      (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerHTML = days;
+      document.getElementById("hours").innerHTML = hours;
+      document.getElementById("minutes").innerHTML = minutes;
+      document.getElementById("seconds").innerHTML = seconds;
+
+    }, 1000);
+
+    // COUNTER
+
+    const counters = document.querySelectorAll(".counter");
+
+    counters.forEach(counter => {
+
+      counter.innerText = "0";
+
+      const updateCounter = () => {
+
+        const target = +counter.getAttribute("data-target");
+        const c = +counter.innerText;
+
+        const increment = target / 100;
+
+        if(c < target){
+
+          counter.innerText = `${Math.ceil(c + increment)}`;
+
+          setTimeout(updateCounter, 30);
+
+        } else {
+
+          counter.innerText = target;
+
+        }
+
+      };
+
+      updateCounter();
+
+    });
+
+  </script>
+
+</body>
+</html>
